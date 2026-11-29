@@ -1,0 +1,51 @@
+---
+title: Stateless
+description:
+  Operating without retained memory between isolated requests or sessions.
+---
+
+import AntiHero from '../../../components/AntiHero.astro';
+
+**Stateless** describes a system that retains zero internal memory from one
+interaction to the next, treating every incoming request as an independent,
+self-contained event.
+
+### The Basics
+
+A standard LLM API has no built-in memory between requests. Once it
+generates a response, it drops everything—it does not remember who you are, what
+you asked five minutes ago, or what happened in yesterday's chat.
+
+Because nothing carries over automatically, every stateless request must supply
+all the context needed to produce an answer. When a chat feels continuous, the
+surrounding app is creating that illusion by saving prior messages and sending
+them back with each new prompt—meaning the model is re-reading the transcript,
+not remembering the conversation.
+
+### More Detail
+
+In software architecture, a **stateless** service retains no session data on the
+server between calls, whereas a **stateful** system mutates stored records that
+alter future responses. Deployed language models follow the stateless pattern:
+parameters remain read-only during inference, so each call runs an isolated
+forward pass from input tokens to output probabilities without modifying model
+weights.
+
+Stateless inference lets providers scale horizontally—any GPU replica holding
+the same frozen weights can serve any turn from any user without session
+stickiness or cross-user data leaks. The tradeoff shifts state management to the
+client or application layer, which must store session state externally and
+resend that context on every turn, bounded by the model's context window.
+
+<AntiHero
+  title="The Anti-Hero: Model Switching Works Because it is Stateless"
+  icon="information"
+>
+Because chat history lives in the app — not the model — you aren't locked into
+one AI per thread. Switch frontier models mid-chat, and the app hands the full
+context to the new model so it answers right inline.
+
+Use that to your advantage: plan with a heavy reasoning model, swap to a faster,
+cheaper model for routine edits, or bring in a different frontier model for a
+second opinion whenever you want.
+</AntiHero>

@@ -21,12 +21,18 @@ export const glossaryTerms = [
 			'Large Language Model (LLM)',
 			'large language models',
 			'large language model',
+			'language model',
+			'language models',
 		],
 		caseSensitiveTerms: ['LLMs', 'LLM'],
 	},
 	{
 		href: '/glossary/parameters/',
 		terms: ['parameters', 'parameter'],
+	},
+	{
+		href: '/glossary/stateless/',
+		terms: ['statelessness', 'stateless'],
 	},
 	{
 		href: '/glossary/tokens/',
